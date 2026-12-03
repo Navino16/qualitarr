@@ -17,7 +17,7 @@ qualitarr/
 ├── tests/                  # Vitest tests
 │   ├── services/
 │   └── utils/
-├── .github/workflows/      # CI/CD GitHub Actions
+├── .github/workflows/      # CI/CD GitHub Actions (Navino16/.github kit)
 ├── Dockerfile              # Multi-stage build Node 24 Alpine
 ├── vitest.config.ts        # Test configuration
 └── config.example.yaml     # Configuration example
@@ -50,21 +50,13 @@ npm run lint && npm run format && npm run build
 
 **For markdown files (`.md`) only:** No lint/format needed.
 
+@.github/repo-kit.md
+
 ## Git Workflow
 
-### Branches
-- **develop**: main development branch
-- **main**: stable branch (releases)
-- For each feature/bug: create a new branch from `develop` (ensure it's up to date with GitHub)
-
-### Commits
-- **Concise** messages in **English**
+- For each feature/bug: create a `feature/<slug>` or `fix/<slug>` branch from an up-to-date `develop`
 - Commit signing: ask for confirmation if it fails
-
-### Pull Requests
-- Create via `gh pr create` only when user requests it
-- Always follow the template in `.github/`
-- PR to `develop` (except releases to `main`)
+- Create the pull request via `gh pr create` only when the user requests it
 
 ### Documentation Updates
 Always update these files when implementing features/fixes:
@@ -83,11 +75,17 @@ Project uses strict ESLint with TypeScript. Important rules:
 
 ### GitHub Actions Workflows
 
+The workflows call the reusable workflows of the [Navino16/.github](https://github.com/Navino16/.github) kit; Renovate (`renovate.json`) extends its preset.
+
 | Workflow | Trigger | Description |
 |----------|---------|-------------|
-| `ci.yml` | PR to main | Lint, tests, build |
-| `develop.yml` | Push to develop | Build Docker develop image |
-| `release.yml` | Tag v*.*.* | Build binaries + Docker release image |
+| `ci.yml` | PR to `main`/`develop` | Kit CI (`ci / Lint`, `ci / Build`, `ci / Test` with Codecov) + qualitarr's own `Package` job (binaries + smoke test) |
+| `build.yml` | Push to `develop`, tag | Kit CI, `Package`, then the kit's Docker build (amd64 + arm64); on a tag, GitHub release with the binaries and Discord notification |
+| `scheduled.yml` | Monday 05:00 UTC, manual | Kit CI on `develop` and `main`, without Codecov |
+| `close-issues.yml` | PR merged into `develop` | Closes the linked issues |
+| `labels.yml` | Push to `develop` (when it changes), manual | Syncs the kit's labels |
+
+The `Main/Develop` ruleset is the kit's (`scripts/apply-ruleset.sh --check Package Navino16/qualitarr` in Navino16/.github): a PR with one approval, squash merge, green `ci / Lint`, `ci / Build`, `ci / Test`, `Package` and CodeQL checks.
 
 ### Generated Binaries
 
@@ -147,6 +145,5 @@ Current coverage: **100%** on tested files.
 
 ## Releases
 
-- Release tags: `vX.Y.Z` (e.g., v0.1.0)
-- Created from `main` after merging `develop`
+- Git-flow release, tag `X.Y.Z` (no `v`), see `.github/repo-kit.md`
 - Commit signing: if it fails, ask user for confirmation before retrying or aborting
