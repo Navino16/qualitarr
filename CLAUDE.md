@@ -29,8 +29,9 @@ qualitarr/
 # Development
 npm run build        # Compile TypeScript
 npm run dev          # Build in watch mode
-npm run lint         # Run ESLint
-npm run format       # Format with Prettier
+npm run lint         # Lint and format check with Biome
+npm run lint:fix     # Apply Biome fixes
+npm run format       # Format with Biome
 
 # Tests
 npm test             # Run tests (vitest run)
@@ -65,11 +66,13 @@ Always update these files when implementing features/fixes:
 - `README.md` - Update configuration examples and features
 - `config.example.yaml` - Add new configuration options
 
-## ESLint Configuration
+## Biome Configuration
 
-Project uses strict ESLint with TypeScript. Important rules:
-- `@typescript-eslint/restrict-template-expressions` with `allowNumber: true`
-- `@typescript-eslint/no-unused-vars` with `argsIgnorePattern: "^_"`
+`biome.json`: recommended rules, plus:
+- `noUnusedVariables` / `noUnusedFunctionParameters` as errors (`_`-prefixed names are ignored)
+- `useLiteralKeys` off, because `noPropertyAccessFromIndexSignature` in `tsconfig.json` requires `process.env["x"]`
+
+TypeScript 7 (native compiler) has no JS API, so type-aware lint rules are not available: `tsc` (`npm run build`) is the type check.
 
 ## CI/CD
 
