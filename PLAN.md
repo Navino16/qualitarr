@@ -40,7 +40,7 @@
 - [x] Create `tests/services/queue.test.ts` (20 tests, 94% coverage)
 - [x] Create `tests/services/discord.test.ts` (30 tests, 97% coverage)
 - [x] Create `tests/utils/config.test.ts` (21 tests, 100% coverage)
-- [x] Add coverage threshold check in CI (global: 70% lines/functions/statements, 65% branches)
+- [x] Track coverage in CI with Codecov (no Vitest threshold)
 
 ### 0.7 Architecture Refactoring ✅
 - [x] Split QueueManager into:
