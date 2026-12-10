@@ -89,7 +89,7 @@ function maskWebhookUrl(url: string): string {
     // Discord webhook format: /api/webhooks/{id}/{token}
     const token = parts[parts.length - 1];
     if (token && token.length > 8) {
-      const masked = token.slice(0, 4) + "..." + token.slice(-4);
+      const masked = `${token.slice(0, 4)}...${token.slice(-4)}`;
       parts[parts.length - 1] = masked;
       parsed.pathname = parts.join("/");
       return parsed.toString();

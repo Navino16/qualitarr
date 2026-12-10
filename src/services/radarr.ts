@@ -198,7 +198,7 @@ export class RadarrService implements IMediaService {
   private calculateRetryDelay(attempt: number): number {
     // Exponential backoff: delay * 2^(attempt-1)
     return Math.min(
-      this.apiConfig.retryDelayMs * Math.pow(2, attempt - 1),
+      this.apiConfig.retryDelayMs * 2 ** (attempt - 1),
       30000 // Max 30 seconds
     );
   }
