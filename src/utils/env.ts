@@ -29,7 +29,7 @@ export function parseRadarrEnv(): RadarrEnvVars | null {
   }
 
   const movieId = parseInt(movieIdStr, 10);
-  if (isNaN(movieId)) {
+  if (Number.isNaN(movieId)) {
     return null;
   }
 
@@ -55,7 +55,7 @@ export function parseSonarrEnv(): SonarrEnvVars | null {
   }
 
   const seriesId = parseInt(seriesIdStr, 10);
-  if (isNaN(seriesId)) {
+  if (Number.isNaN(seriesId)) {
     return null;
   }
 

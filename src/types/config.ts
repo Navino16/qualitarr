@@ -32,7 +32,7 @@ export const discordConfigSchema = z
     webhookUrl: z.string().optional(),
   })
   .refine((data) => !data.enabled || data.webhookUrl, {
-    message: "Discord webhook URL is required when Discord is enabled",
+    error: "Discord webhook URL is required when Discord is enabled",
     path: ["webhookUrl"],
   });
 
@@ -85,7 +85,7 @@ export const configSchema = z
     }),
   })
   .refine((data) => data.radarr ?? data.sonarr, {
-    message: "At least one of radarr or sonarr must be configured",
+    error: "At least one of radarr or sonarr must be configured",
   });
 
 export type ApiConfig = z.infer<typeof apiConfigSchema>;
